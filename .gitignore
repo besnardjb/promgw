@@ -1,0 +1,14 @@
+/target
+Cargo.lock
+.env
+*.log
+*.swp
+*~
+.DS_Store
+.idea/
+.vscode/
+*.pdb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

@@ -1,0 +1,8 @@
+prometheus_url: http://localhost:9090
+scrape_interval: 10s
+timeout: 5s
+queries:
+  nvme_percentage_used_ratio:
+    expr: nvme_percentage_used_ratio
+    type: instant
+    endpoint: /nvme_percentage_used_ratio

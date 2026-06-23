@@ -1,0 +1,37 @@
+prometheus_url: http://192.168.1.165:9090
+scrape_interval: 10s
+timeout: 5s
+
+queries:
+  solar:
+    expr: imeon_pv_input_power1
+    type: range
+    endpoint: /solar
+    start: -24h
+    end: now
+    step: 30s
+  llama_prompt:
+    expr: last_over_time(llama_exporter_total_prompt_tokens[100h])
+    type: range
+    endpoint: /llamaprompt
+    start: -30d
+    end: now
+    step: 2h
+  llama_gen:
+    expr: last_over_time(llama_exporter_total_n_decode_total[100h])
+    type: range
+    endpoint: /llamagen
+    start: -30d
+    end: now
+    step: 2h
+  llama_gen_diff:
+    expr: llama_exporter_total_n_decode_total - llama_exporter_total_n_decode_total offset 24h
+    type: instant
+    end: now
+    endpoint: /gentoday
+  llama_prompt_diff:
+    expr: llama_exporter_total_prompt_tokens - llama_exporter_total_prompt_tokens offset 24h
+    type: instant
+    end: now
+    endpoint: /prompttoday
+
